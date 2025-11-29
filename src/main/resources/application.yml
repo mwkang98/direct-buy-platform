@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: member-service
+  
+  datasource:
+    # URL도 환경변수로 받거나, 없으면 기본값 사용
+    url: ${DB_URL:jdbc:mysql://localhost:3306/db_member?serverTimezone=Asia/Seoul&characterEncoding=UTF-8}
+    username: ${DB_USERNAME:root}      # 환경변수 DB_USERNAME을 찾고, 없으면 root
+    password: ${DB_PASSWORD}           # ★ 중요: 여기에 실제 비번을 적지 않고 변수명만 적음!
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
